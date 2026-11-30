@@ -107,6 +107,44 @@
     lastY = y;
   }, { passive: true });
 
+  /* ---- Project films: autoplay muted, sound on request ---------------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("[data-film]").forEach(function (wrap) {
+    var video = wrap.querySelector("video");
+    var soundBtn = wrap.querySelector(".sound-btn");
+    if (!video) return;
+
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.controls = true;
+      if (soundBtn) soundBtn.hidden = true;
+      return;
+    }
+
+    function tryPlay() {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    }
+
+    // Browsers already pause muted autoplay video while it is off screen
+    // and resume it when it comes back, so only nudge it to start.
+    tryPlay();
+
+    if (soundBtn) {
+      soundBtn.addEventListener("click", function () {
+        video.muted = !video.muted;
+        if (!video.muted) {
+          video.currentTime = 0;
+          tryPlay();
+        }
+        soundBtn.textContent = video.muted ? "Sound on" : "Sound off";
+        soundBtn.setAttribute("aria-pressed", String(!video.muted));
+      });
+    }
+  });
+
   /* ---- Current year --------------------------------------------------- */
   var year = String(new Date().getFullYear());
   document.querySelectorAll("[data-year]").forEach(function (el) {
