@@ -743,6 +743,19 @@ em {
 
 .p-film { position: relative; background: var(--ink); }
 .p-film video { background: var(--ink); }
+
+/* Portrait (9:16) films sit centred on a full-width 16:9 panel */
+.p-film.is-vertical {
+  display: flex;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: var(--film-bg, var(--ink));
+}
+.p-film.is-vertical video {
+  width: auto;
+  height: 100%;
+  background: var(--film-bg, var(--ink));
+}
 .sound-btn {
   position: absolute;
   right: 16px;
@@ -786,7 +799,7 @@ em {
   font-stretch: 100%;
   transition: transform 0.5s var(--ease);
 }
-.p-next:hover .p-next-arrow { transform: translateX(-12px); }
+.p-next:hover .p-next-arrow { transform: translateX(12px); }
 
 /* ==========================================================================
    Motion — only when JS is running (html.js), and never for reduced motion
@@ -891,6 +904,9 @@ em {
 
 @media (max-width: 640px) {
   .p-row.is-half { grid-template-columns: 1fr; }
+  /* On phones a portrait film simply fills the width */
+  .p-film.is-vertical { aspect-ratio: auto; }
+  .p-film.is-vertical video { width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
 }
 
 @media (max-width: 520px) {
