@@ -758,6 +758,10 @@ em {
 
 /* Two halves of one panorama: no gap, so they read as a single image */
 .p-row.is-joined { gap: 0; }
+
+/* Four 16:9 images across (two design + mockup pairs per row) */
+.p-row.is-quarter { grid-template-columns: repeat(4, 1fr); }
+.p-row.is-quarter img { aspect-ratio: 16 / 9; object-fit: cover; }
 .sound-btn {
   position: absolute;
   right: 16px;
@@ -899,6 +903,7 @@ em {
   .p-lead { margin-top: 20px; }
   .p-blocks { grid-template-columns: 1fr; row-gap: 32px; }
   .p-meta { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .p-row.is-quarter { grid-template-columns: 1fr 1fr; }   /* each design keeps its mockup beside it */
   .p-chapter { grid-template-columns: 44px 1fr; row-gap: 10px; }
   .p-chapter .idx { grid-column: 1; }
   .p-chapter h2 { grid-column: 2; }
