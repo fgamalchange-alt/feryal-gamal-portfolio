@@ -756,6 +756,9 @@ em {
 /* Two portrait (4:5) images side by side */
 .p-row.is-half.is-portrait img { aspect-ratio: 4 / 5; }
 
+/* Two images of the same non-16:9 shape (e.g. 3:2) side by side, uncropped */
+.p-row.is-half.is-natural img { aspect-ratio: auto; height: auto; }
+
 /* Two halves of one panorama: no gap, so they read as a single image */
 .p-row.is-joined { gap: 0; }
 
