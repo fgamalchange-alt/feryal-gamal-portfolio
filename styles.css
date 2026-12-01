@@ -320,12 +320,12 @@ em {
   row-gap: clamp(56px, 7vw, 104px);
 }
 
-.project { grid-column: span 5; }
-.project.is-wide { grid-column: span 7; }
+/* Every project card is the same size: two per row, one 3:2 cover each */
+.project { grid-column: span 6; }
 
 .project-media {
   position: relative;
-  height: clamp(300px, 37vw, 640px);
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--soft);
 }
@@ -648,6 +648,7 @@ em {
 .p-cover img {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
   max-height: 100vh;
   object-fit: cover;
 }
@@ -879,9 +880,7 @@ em {
   .hero-meta > span:nth-child(2) { text-align: right; }
   .hero-meta > span:nth-child(3) { display: none; }
 
-  .project,
-  .project.is-wide { grid-column: 1 / -1; }
-  .project-media { height: auto; aspect-ratio: 4 / 3; }
+  .project { grid-column: 1 / -1; }
 
   .about-grid > .label,
   .about-lead,

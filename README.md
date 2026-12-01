@@ -16,4 +16,4 @@ A static site (plain HTML, CSS and JavaScript, no build step), made to be hosted
 
 Each project is one `<article class="project">` block in `index.html`.
 Change the image in `assets/work/`, then edit the name, place, one-line description and tags.
-Add `is-wide` to an article's class to make its card the wide one in its row.
+All cards are the same size (two per row, 3:2 covers); their order in the file is the order on the page.
