@@ -744,18 +744,18 @@ em {
 .p-film { position: relative; background: var(--ink); }
 .p-film video { background: var(--ink); }
 
-/* Portrait (9:16) films sit centred on a full-width 16:9 panel */
-.p-film.is-vertical {
-  display: flex;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  background: var(--film-bg, var(--ink));
-}
-.p-film.is-vertical video {
-  width: auto;
-  height: 100%;
-  background: var(--film-bg, var(--ink));
-}
+/* A portrait (9:16) film at its own size, with a 16:9 image beside it.
+   The column widths follow the two aspect ratios, so both share one height. */
+.p-row.is-film-pair { grid-template-columns: 0.5625fr 1.7778fr; }
+.p-row.is-film-pair .p-film,
+.p-row.is-film-pair video,
+.p-row.is-film-pair img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Two portrait (4:5) images side by side */
+.p-row.is-half.is-portrait img { aspect-ratio: 4 / 5; }
+
+/* Two halves of one panorama: no gap, so they read as a single image */
+.p-row.is-joined { gap: 0; }
 .sound-btn {
   position: absolute;
   right: 16px;
@@ -903,10 +903,11 @@ em {
 }
 
 @media (max-width: 640px) {
-  .p-row.is-half { grid-template-columns: 1fr; }
-  /* On phones a portrait film simply fills the width */
-  .p-film.is-vertical { aspect-ratio: auto; }
-  .p-film.is-vertical video { width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
+  .p-row.is-half,
+  .p-row.is-film-pair { grid-template-columns: 1fr; }
+  .p-row.is-half.is-joined { grid-template-columns: 1fr 1fr; }
+  .p-row.is-film-pair video { height: auto; max-height: 85vh; object-fit: contain; }
+  .p-row.is-film-pair img { height: auto; }
 }
 
 @media (max-width: 520px) {
