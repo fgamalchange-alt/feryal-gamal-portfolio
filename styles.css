@@ -665,9 +665,11 @@ em {
   margin-bottom: clamp(16px, 2vw, 32px);
 }
 
+/* One size for every project. 6vw keeps the widest name (COSMOS, ~5.5em)
+   inside its five columns at any width, so it never runs into the lead. */
 .p-title {
   grid-column: 1 / span 5;
-  font-size: clamp(64px, 10vw, 168px);
+  font-size: clamp(48px, 6vw, 128px);
   font-weight: 700;
   font-stretch: 125%;
   line-height: 0.82;
@@ -893,6 +895,7 @@ em {
   .p-cover img { max-height: 80vh; }
   .p-title,
   .p-lead { grid-column: 1 / -1; }
+  .p-title { font-size: 14vw; }
   .p-lead { margin-top: 20px; }
   .p-blocks { grid-template-columns: 1fr; row-gap: 32px; }
   .p-meta { grid-template-columns: 1fr 1fr; row-gap: 24px; }
