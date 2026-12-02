@@ -17,9 +17,27 @@
   /* ---- Size the hero name to a share of the page width ---------------- */
   var heroName = document.querySelector(".hero-name");
   var heroInner = heroName && heroName.querySelector(".hero-name-inner");
-  // Share of the page width the name spans (1 = edge to edge). Arabic letters
-  // are narrower, so the Arabic name takes less width to look the same size.
+  var heroStatement = document.querySelector(".hero-statement");
+  // On phones the name stacks on two lines and spans this share of the width.
+  // Arabic letters are narrower, so the Arabic name takes less width.
   var HERO_WIDTH = { en: 0.8, ar: 0.5 };
+
+  // How far the statement's longest line reaches from the name's start edge,
+  // so the name can end exactly where that line ends ("…I build the").
+  function statementReach() {
+    if (!heroStatement || window.innerWidth <= 820) return 0;
+    var range = document.createRange();
+    range.selectNodeContents(heroStatement);
+    var rects = range.getClientRects();
+    var box = heroName.getBoundingClientRect();
+    var rtl = getComputedStyle(heroName).direction === "rtl";
+    var reach = 0;
+    for (var i = 0; i < rects.length; i++) {
+      if (!rects[i].width) continue;
+      reach = Math.max(reach, rtl ? box.right - rects[i].left : rects[i].right - box.left);
+    }
+    return reach;
+  }
 
   function fitHeroName() {
     if (!heroName || !heroInner) return;
@@ -28,7 +46,16 @@
     var textWidth = heroInner.scrollWidth;
     var available = heroName.clientWidth;
     if (textWidth > 0 && available > 0) {
-      heroName.style.fontSize = (probe * available / textWidth) * HERO_WIDTH[currentLang()] + "px";
+      var target = statementReach() || available * HERO_WIDTH[currentLang()];
+      var size = probe * Math.min(target, available) / textWidth;
+      // The Arabic line above runs longer than the English one; keep the Arabic
+      // name in proportion with the statement instead of letting it grow with it.
+      if (currentLang() === "ar" && heroStatement && window.innerWidth > 820) {
+        size = Math.min(size, parseFloat(getComputedStyle(heroStatement).fontSize) * 2.1);
+      }
+      heroName.style.fontSize = size + "px";
+      // Other display type (e.g. "Selected Work") is sized from the name
+      root.style.setProperty("--hero-size", size + "px");
     }
   }
 

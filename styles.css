@@ -353,7 +353,8 @@ html[lang="ar"] .lang-btn {
 }
 
 .section-title {
-  font-size: clamp(36px, 6vw, 96px);
+  /* half the size of the hero name (script.js sets --hero-size) */
+  font-size: calc(var(--hero-size, clamp(72px, 12vw, 192px)) * 0.5);
   font-weight: 600;
   font-stretch: 125%;
   line-height: 0.9;
