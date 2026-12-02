@@ -257,7 +257,7 @@ em {
 .hero-side .link-arrow { color: var(--ink); }
 
 .hero-name {
-  font-size: 15vw; /* refined to an exact fit by script.js */
+  font-size: 12vw; /* refined by script.js to 80% of the page width */
   font-weight: 700;
   font-stretch: 125%;
   line-height: 0.8;

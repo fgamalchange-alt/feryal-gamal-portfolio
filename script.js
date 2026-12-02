@@ -3,9 +3,10 @@
 
   var root = document.documentElement;
 
-  /* ---- Fit the hero name to the full width of the page ---------------- */
+  /* ---- Size the hero name to a share of the page width ---------------- */
   var heroName = document.querySelector(".hero-name");
   var heroInner = heroName && heroName.querySelector(".hero-name-inner");
+  var HERO_WIDTH = 0.8; // the name spans 80% of the page width (1 = edge to edge)
 
   function fitHeroName() {
     if (!heroName || !heroInner) return;
@@ -14,7 +15,7 @@
     var textWidth = heroInner.scrollWidth;
     var available = heroName.clientWidth;
     if (textWidth > 0 && available > 0) {
-      heroName.style.fontSize = (probe * available / textWidth) * 0.995 + "px";
+      heroName.style.fontSize = (probe * available / textWidth) * HERO_WIDTH + "px";
     }
   }
 
