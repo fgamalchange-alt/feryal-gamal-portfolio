@@ -186,6 +186,68 @@
     }
   });
 
+  /* ---- Project cards: hover plays through the project's best images ---
+     Only with a mouse (no hover on phones) and not for reduced motion.
+     The small 3:2 previews load the first time a card is hovered. */
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (canHover && !reduceMotion) {
+    document.querySelectorAll(".project-media[data-previews]").forEach(function (figure) {
+      var card = figure.closest(".project-link") || figure;
+      var sources = figure.getAttribute("data-previews").split(/\s+/).filter(Boolean);
+      var slides = null;
+      var current = -1;
+      var timer = null;
+
+      var cta = figure.querySelector(".project-cta");
+
+      function build() {
+        slides = sources.map(function (src) {
+          var img = new Image();
+          img.className = "preview-slide";
+          img.alt = "";
+          img.decoding = "async";
+          img.src = src;
+          figure.insertBefore(img, cta);
+          return img;
+        });
+      }
+      // The new image fades in on top of the one before it, which only goes
+      // once it is covered, so the cover never flashes through between them.
+      function show(index) {
+        var img = slides[index];
+        figure.insertBefore(img, cta);
+        void img.offsetWidth;
+        img.classList.add("is-on");
+        setTimeout(function () {
+          slides.forEach(function (s) { if (s !== slides[current]) s.classList.remove("is-on"); });
+        }, 650);
+      }
+      function hideAll() {
+        slides.forEach(function (s) { s.classList.remove("is-on"); });
+      }
+      function next() {
+        var n = (current + 1) % slides.length;
+        if (!slides[n].complete) { timer = setTimeout(next, 120); return; } // wait for it to load
+        current = n;
+        show(current);
+        timer = setTimeout(next, 1100);
+      }
+
+      card.addEventListener("mouseenter", function () {
+        if (!slides) build();
+        clearTimeout(timer);
+        current = -1;
+        timer = setTimeout(next, 200);
+      });
+      card.addEventListener("mouseleave", function () {
+        clearTimeout(timer);
+        current = -1;
+        if (slides) hideAll(); // fade back to the cover
+      });
+    });
+  }
+
   /* ---- Current year --------------------------------------------------- */
   var year = String(new Date().getFullYear());
   function fillYear() {

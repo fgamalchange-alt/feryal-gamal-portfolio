@@ -417,6 +417,16 @@ html[lang="ar"] .lang-btn {
 }
 .project:hover .project-media img { transform: scale(1.045); }
 
+/* Hover slideshow: the project's best images fade in over the cover (script.js) */
+.project-media .preview-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--ease), transform 1.4s var(--ease);
+}
+.project-media .preview-slide.is-on { opacity: 1; }
+
 .project-info {
   display: grid;
   grid-template-columns: 1fr auto;
