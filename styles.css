@@ -766,6 +766,8 @@ em {
 /* Four 16:9 images across (two design + mockup pairs per row) */
 .p-row.is-quarter { grid-template-columns: repeat(4, 1fr); }
 .p-row.is-quarter img { aspect-ratio: 16 / 9; object-fit: cover; }
+/* Four tall posters across, each at its own shape (e.g. 9:16), uncropped */
+.p-row.is-quarter.is-natural img { aspect-ratio: auto; height: auto; }
 .sound-btn {
   position: absolute;
   right: 16px;
