@@ -337,6 +337,86 @@ html[lang="ar"] .lang-btn {
 .hero-meta > span:nth-child(3) { text-align: end; }
 
 /* ==========================================================================
+   Showreel: one video with a few shots per project (script.js keeps the
+   caption, counter, progress bar and link in step with the video)
+   ========================================================================== */
+
+.reel-section { padding: clamp(8px, 2vw, 24px) var(--pad) 0; }
+
+.reel {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d0d0d;
+  color: #fff;
+}
+.reel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* caption and progress bar sit on a soft shade at the foot of the video */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+.reel-cap,
+.reel-bar { position: absolute; z-index: 1; inset-inline: clamp(16px, 2.2vw, 32px); }
+
+.reel-cap {
+  bottom: calc(clamp(16px, 2.2vw, 32px) + 16px);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  font-size: clamp(14px, 1.35vw, 20px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45); /* stays readable on white frames */
+}
+.reel-name strong { font-weight: 600; font-stretch: 112%; }
+.reel-desc { color: rgba(255, 255, 255, 0.78); }
+.reel-num {
+  flex: none;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  direction: ltr; /* "05 / 08" reads the same way in Arabic */
+  unicode-bidi: isolate;
+}
+
+.reel-bar {
+  bottom: clamp(16px, 2.2vw, 32px);
+  display: flex;
+  gap: 6px;
+}
+.reel-bar i {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+}
+.reel-bar b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+.reel-bar i.is-done b { width: 100%; }
+
+@media (max-width: 640px) {
+  .reel-desc { display: none; }
+  .reel-bar { gap: 4px; }
+}
+
+/* ==========================================================================
    Sections
    ========================================================================== */
 

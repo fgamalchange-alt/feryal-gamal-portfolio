@@ -186,6 +186,73 @@
     }
   });
 
+  /* ---- Showreel: one video, a few shots per project -------------------
+     data-times holds where each project starts. The caption, counter,
+     progress bar and link follow the project cards in #work (same order),
+     so they switch language with the page. Phones get the lighter file. */
+  var refreshReel = function () {};
+  var reel = document.querySelector("[data-reel]");
+  if (reel) {
+    var reelVideo = reel.querySelector("video");
+    var starts = reel.getAttribute("data-times").split(/\s+/).map(Number);
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#work .project"));
+    var reelName = reel.querySelector(".reel-name strong");
+    var reelDesc = reel.querySelector(".reel-desc");
+    var reelNum = reel.querySelector(".reel-num");
+    var reelBar = reel.querySelector(".reel-bar");
+    var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    reelBar.innerHTML = starts.map(function () { return "<i><b></b></i>"; }).join("");
+    var ticks = reelBar.querySelectorAll("i");
+    var shown = -1;
+    var raf = 0;
+
+    function reelIndex(time) {
+      var i = 0;
+      while (i + 1 < starts.length && time >= starts[i + 1]) i++;
+      return i;
+    }
+    function reelCaption(i) {
+      var card = cards[i];
+      if (!card) return;
+      var name = card.querySelector(".project-name");
+      var desc = card.querySelector(".project-desc");
+      var link = card.querySelector(".project-link");
+      reelName.textContent = name ? name.lastChild.textContent.trim() : ""; // without its "01"
+      reelDesc.textContent = desc ? "— " + desc.textContent.trim().replace(/\.$/, "") : "";
+      reelNum.textContent = pad2(i + 1) + " / " + pad2(starts.length);
+      if (link) reel.setAttribute("href", link.getAttribute("href"));
+    }
+    function reelUpdate() {
+      var time = reelVideo.currentTime || 0;
+      var i = reelIndex(time);
+      if (i !== shown) { shown = i; reelCaption(i); }
+      var end = i + 1 < starts.length ? starts[i + 1] : (reelVideo.duration || starts[i] + 3);
+      var part = Math.max(0, Math.min(1, (time - starts[i]) / (end - starts[i])));
+      for (var k = 0; k < ticks.length; k++) {
+        ticks[k].classList.toggle("is-done", k < i);
+        ticks[k].firstChild.style.width = k === i ? (part * 100).toFixed(1) + "%" : "";
+      }
+    }
+    function reelLoop() { reelUpdate(); raf = requestAnimationFrame(reelLoop); }
+    refreshReel = function () { shown = -1; reelUpdate(); };
+
+    reelVideo.addEventListener("play", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(reelLoop); });
+    reelVideo.addEventListener("pause", function () { cancelAnimationFrame(raf); reelUpdate(); });
+    reelVideo.addEventListener("seeked", reelUpdate);
+    refreshReel();
+
+    if (reduceMotion) {
+      // keep the still poster; the caption and link stay on the first project
+      reelVideo.removeAttribute("autoplay");
+    } else {
+      var small = (window.matchMedia && window.matchMedia("(max-width: 820px)").matches) ||
+                  (navigator.connection && navigator.connection.saveData);
+      reelVideo.src = reelVideo.getAttribute(small ? "data-src-small" : "data-src");
+      var reelPlay = reelVideo.play();
+      if (reelPlay && reelPlay.catch) reelPlay.catch(function () {});
+    }
+  }
+
   /* ---- Project cards: hover plays through the project's best images ---
      Only with a mouse (no hover on phones) and not for reduced motion.
      The small 3:2 previews load the first time a card is hovered. */
@@ -281,6 +348,7 @@
       langBtn.setAttribute("aria-label", t("langLabel"));
     }
     updateThemeLabel();
+    refreshReel(); // the reel caption reads the cards' text in the new language
     // The name changes script and width: measure again once its font is in
     fitHeroName();
     if (document.fonts && document.fonts.load) {
