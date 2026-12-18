@@ -1,6 +1,6 @@
-# Feryal Gamal — Portfolio
+# Fryal Gamal — Portfolio
 
-Personal portfolio website of Feryal Gamal, Senior Brand Designer.
+Personal portfolio website of Fryal Gamal, Senior Brand Designer.
 
 A static site (plain HTML, CSS and JavaScript, no build step), made to be hosted on GitHub Pages.
 
