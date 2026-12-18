@@ -187,15 +187,23 @@
   });
 
   /* ---- Showreel: one video, a few shots per project -------------------
-     data-times holds where each project starts. The caption, counter,
-     progress bar and link follow the project cards in #work (same order),
-     so they switch language with the page. Phones get the lighter file. */
+     data-times holds where each project starts and data-order which
+     project that is (its folder under work/). The caption, counter,
+     progress bar and link read the matching card in #work, so they switch
+     language with the page. Phones get the lighter file. */
   var refreshReel = function () {};
   var reel = document.querySelector("[data-reel]");
   if (reel) {
     var reelVideo = reel.querySelector("video");
     var starts = reel.getAttribute("data-times").split(/\s+/).map(Number);
     var cards = Array.prototype.slice.call(document.querySelectorAll("#work .project"));
+    var order = (reel.getAttribute("data-order") || "").split(/\s+/).filter(Boolean);
+    if (order.length) {
+      cards = order.map(function (slug) {
+        var link = document.querySelector('#work .project-link[href="work/' + slug + '/"]');
+        return link ? link.closest(".project") : null;
+      });
+    }
     var reelName = reel.querySelector(".reel-name strong");
     var reelDesc = reel.querySelector(".reel-desc");
     var reelNum = reel.querySelector(".reel-num");
